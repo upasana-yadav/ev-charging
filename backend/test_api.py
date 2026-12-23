@@ -27,4 +27,5 @@ def test_bad_hour():
 def test_sessions_and_analytics():
     assert client.get("/sessions?limit=5").status_code == 200
     assert client.get("/analytics").json()["total_energy_kwh"] > 0
-    
+
+  

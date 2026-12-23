@@ -4,8 +4,10 @@ from sqlalchemy import func, select
 from sqlalchemy.orm import Session
 
 from models import Bill, ChargingSession, Connector, Station, Tariff, engine
+from simulator import lifespan, router
 
-app = FastAPI(title="EV Charging API")
+app = FastAPI(title="EV Charging API", lifespan=lifespan)
+app.include_router(router)
 # Lets the React website (port 5173) call this API
 app.add_middleware(CORSMiddleware, allow_origins=["http://localhost:5173"],
                    allow_methods=["*"], allow_headers=["*"])
@@ -64,4 +66,3 @@ def analytics():
         return {"total_energy_kwh": round(energy, 2),
                 "revenue_rupees": revenue / 100,
                 "active_sessions": active}
-    
